@@ -436,7 +436,11 @@ class Sage50CSVProviderTest extends BaseHeadlessTest {
   private function createTestPaymentProcessor() {
     return civicrm_api3('PaymentProcessor', 'create', [
       'payment_processor_type_id' => "Dummy",
-      'financial_account_id' => "Payment Processor Account",
+      'financial_account_id' => \Civi\Api4\FinancialAccount::get(FALSE)
+        ->addSelect('id')
+        ->addWhere('name', '=', 'Payment Processor Account')
+        ->execute()
+        ->single()['id'],
       'payment_instrument_id' => "Credit Card",
       'is_active' => 1,
       'name' => "Test Payment Processor",
